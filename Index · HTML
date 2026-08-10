@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferramentas de IA para Vender Mais — Ebook IA no Seu Negócio</title>
+<meta name="description" content="Descubra ferramentas de Inteligência Artificial para vender mais, produzir mais conteúdo e ganhar tempo no seu negócio. Guia prático em 6 módulos, feito para o mercado moçambicano.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://axistheshoes.github.io/Ia-no-seu-neg-cio-/">
+<meta property="og:title" content="IA no Seu Negócio — Guia prático de IA para empreendedores">
+<meta property="og:description" content="Aprenda. Aplique. Escale. Transforme. O guia de Inteligência Artificial feito para o mercado moçambicano.">
+<meta property="og:image" content="https://axistheshoes.github.io/Ia-no-seu-neg-cio-/ebook-capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#2B0B47;
+    --navy:#431464;
+    --navy-light:#7A1259;
+    --sand:#FFE8CF;
+    --gold:#FFC93C;
+    --brick:#E8305C;
+    --teal:#00B39E;
+    --ink:#22102E;
+    --paper:#FFF8F0;
+    --cream-text:#FFF3E0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  img{max-width:100%;display:block;}
+
+  /* pattern divider — inspired by capulana geometric borders */
+  .capulana{
+    height:14px;
+    width:100%;
+    background:
+      linear-gradient(135deg, var(--gold) 25%, transparent 25%) -7px 0,
+      linear-gradient(225deg, var(--gold) 25%, transparent 25%) -7px 0,
+      linear-gradient(315deg, var(--brick) 25%, transparent 25%),
+      linear-gradient(45deg, var(--brick) 25%, transparent 25%);
+    background-size:14px 14px;
+    background-color:var(--navy-deep);
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:var(--navy-deep);
+    color:var(--cream-text);
+    padding:18px 0;
+    position:sticky;top:0;z-index:50;
+    border-bottom:1px solid rgba(245,239,221,0.08);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;}
+  .logo span{color:var(--gold);}
+  .btn{
+    display:inline-block;
+    padding:12px 26px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:14.5px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer;
+    border:none;
+  }
+  .btn-primary{background:var(--brick);color:var(--cream-text);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(193,68,14,0.35);}
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(229,168,60,0.4);}
+  .nav-cta{padding:10px 20px;font-size:13.5px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(ellipse at 20% -10%, #6C1FC7 0%, var(--navy-deep) 55%);
+    color:var(--cream-text);
+    padding:88px 0 100px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center;}
+  .hero h1{
+    font-size:clamp(32px,4.6vw,54px);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero p.sub{
+    font-size:18px;
+    color:rgba(245,239,221,0.82);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-cta-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .trust-line{font-size:13px;color:rgba(245,239,221,0.55);font-family:'JetBrains Mono',monospace;}
+
+  .cover-hero{display:flex;justify-content:center;}
+  .cover-shot-hero{
+    max-width:340px;width:100%;
+    border-radius:10px;
+    box-shadow:0 40px 90px rgba(0,0,0,0.5);
+    transform:rotate(1.5deg);
+  }
+
+  /* terminal / signature element */
+  .terminal{
+    background:var(--navy);
+    border:1px solid rgba(245,239,221,0.12);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;
+    background:rgba(0,0,0,0.2);
+    border-bottom:1px solid rgba(245,239,221,0.08);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .dot.r{background:#E5665C;} .dot.y{background:var(--gold);} .dot.g{background:var(--teal);}
+  .terminal-label{
+    margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    color:rgba(245,239,221,0.5);letter-spacing:0.04em;
+  }
+  .terminal-body{padding:22px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;min-height:230px;}
+  .term-tag{color:var(--gold);font-size:11px;letter-spacing:0.08em;margin-bottom:6px;display:block;}
+  .term-user{color:var(--cream-text);margin-bottom:18px;}
+  .term-user::before{content:'Marina › ';color:var(--teal);}
+  .term-ai{color:rgba(245,239,221,0.85);}
+  .term-ai::before{content:'IA › ';color:var(--brick);}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--gold);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .terminal-foot{
+    padding:12px 20px;border-top:1px solid rgba(245,239,221,0.08);
+    font-size:12px;color:rgba(245,239,221,0.5);
+  }
+
+  /* ---------- SECTIONS shared ---------- */
+  section{padding:88px 0;}
+  .section-dark{background:var(--navy-deep);color:var(--cream-text);}
+  .section-sand{background:var(--sand);}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--brick);margin-bottom:14px;
+  }
+  .section-dark .kicker{color:var(--gold);}
+  h2.title{font-size:clamp(26px,3.4vw,38px);max-width:640px;margin-bottom:18px;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* problem */
+  .problem-list{display:grid;gap:20px;margin-top:40px;}
+  .problem-item{
+    display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+    padding:22px 0;border-top:1px solid rgba(18,32,54,0.12);
+  }
+  .problem-item:last-child{border-bottom:1px solid rgba(18,32,54,0.12);}
+  .problem-item .mark{font-family:'Fraunces',serif;font-size:26px;color:var(--brick);}
+  .problem-item p{font-size:16.5px;max-width:640px;}
+
+  /* modules */
+  .modules{display:grid;gap:0;margin-top:44px;}
+  .module{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;
+    padding:28px 0;border-top:1px solid rgba(245,239,221,0.12);
+  }
+  .modules .module:last-of-type{border-bottom:1px solid rgba(245,239,221,0.12);}
+  .module .num{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gold);padding-top:4px;}
+  .module h3{font-size:20px;margin-bottom:6px;font-weight:600;font-family:'Inter',sans-serif;}
+  .module p{color:rgba(245,239,221,0.7);font-size:15px;max-width:560px;}
+  .appendix-note{
+    margin-top:28px;padding:20px 24px;background:rgba(229,168,60,0.08);
+    border:1px dashed rgba(229,168,60,0.4);border-radius:6px;
+    font-size:14.5px;color:rgba(245,239,221,0.85);
+  }
+  .appendix-note b{color:var(--gold);}
+
+  /* who it's for */
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;}
+  .who-card{
+    background:var(--paper);border:1px solid rgba(18,32,54,0.1);border-radius:8px;
+    padding:26px 22px;
+  }
+  .who-card .glyph{
+    width:38px;height:38px;border-radius:50%;background:var(--teal);
+    margin-bottom:16px;display:flex;align-items:center;justify-content:center;
+    color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+  }
+  .who-card h3{font-size:16.5px;font-weight:600;margin-bottom:6px;}
+  .who-card p{font-size:14px;color:rgba(18,32,54,0.65);}
+
+  /* testimonials placeholder */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
+  .test-card{
+    border:1px dashed rgba(18,32,54,0.25);border-radius:8px;padding:26px 22px;
+    background:rgba(255,255,255,0.4);
+  }
+  .test-card q{font-family:'Fraunces',serif;font-size:16px;font-style:italic;display:block;margin-bottom:16px;color:var(--ink);}
+  .test-name{font-weight:600;font-size:14px;}
+  .test-role{font-size:12.5px;color:rgba(18,32,54,0.55);}
+  .test-flag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brick);margin-top:14px;display:block;}
+
+  /* pricing */
+  .price-wrap{display:flex;justify-content:center;margin-top:48px;}
+  .cover-shot{
+    border-radius:10px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+  }
+  .price-card{
+    background:var(--paper);color:var(--ink);
+    border-radius:10px;
+    max-width:460px;width:100%;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+    overflow:hidden;
+  }
+  .price-head{background:var(--brick);color:var(--cream-text);padding:26px 30px;}
+  .price-head .plabel{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;}
+  .price-amount{font-family:'Fraunces',serif;font-size:44px;font-weight:700;margin-top:6px;}
+  .price-amount span{font-size:18px;font-weight:500;}
+  .price-body{padding:30px;}
+  .price-body ul{list-style:none;margin-bottom:26px;}
+  .price-body li{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:9px 0;font-size:15px;
+  }
+  .price-body li::before{content:'✓';color:var(--teal);font-weight:700;}
+  .price-body .btn{width:100%;text-align:center;padding:16px;font-size:16px;}
+  .price-foot{font-size:12.5px;color:rgba(18,32,54,0.55);text-align:center;margin-top:14px;}
+  .trust-badges{
+    display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+    margin-top:16px;padding-top:16px;border-top:1px solid rgba(18,32,54,0.1);
+    font-size:12px;color:rgba(18,32,54,0.6);font-family:'JetBrains Mono',monospace;
+  }
+
+  /* faq */
+  .faq-item{border-top:1px solid rgba(18,32,54,0.12);}
+  .faq-item:last-child{border-bottom:1px solid rgba(18,32,54,0.12);}
+  .faq-q{
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;
+    cursor:pointer;font-weight:600;font-size:16px;
+  }
+  .faq-q .plus{font-family:'JetBrains Mono',monospace;color:var(--brick);font-size:18px;transition:transform .2s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding-bottom:22px;color:rgba(18,32,54,0.7);font-size:15px;max-width:640px;}
+
+  /* final cta */
+  .final-cta{
+    background:linear-gradient(135deg, var(--navy-deep), var(--navy-light));
+    color:var(--cream-text);text-align:center;padding:90px 0;
+  }
+  .final-cta h2{font-size:clamp(28px,4vw,42px);max-width:640px;margin:0 auto 18px;}
+  .final-cta p{color:rgba(245,239,221,0.75);max-width:480px;margin:0 auto 34px;font-size:17px;}
+
+  footer{background:var(--navy-deep);color:rgba(245,239,221,0.5);padding:34px 0;font-size:13px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:100;
+    background:var(--navy-deep);border-top:1px solid rgba(245,239,221,0.12);
+    padding:12px 20px;box-shadow:0 -10px 30px rgba(0,0,0,0.35);
+    transform:translateY(100%);transition:transform .3s ease;
+  }
+  .sticky-cta.show{transform:translateY(0);}
+  .sticky-cta-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .sticky-cta-text{display:flex;flex-direction:column;line-height:1.2;}
+  .sticky-price{color:var(--gold);font-family:'Fraunces',serif;font-weight:700;font-size:18px;}
+  .sticky-label{color:rgba(245,239,221,0.6);font-size:11.5px;font-family:'JetBrains Mono',monospace;}
+  .sticky-btn{padding:12px 22px;font-size:14px;white-space:nowrap;}
+  @media (max-width:480px){
+    .sticky-label{display:none;}
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;}
+    .who-grid,.test-grid{grid-template-columns:1fr;}
+    .module{grid-template-columns:60px 1fr;}
+    .cover-shot-hero{max-width:260px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">IA NO SEU <span>NEGÓCIO</span></div>
+    <a href="#preco" class="btn btn-gold nav-cta">Garantir acesso</a>
+  </div>
+</header>
+
+<div class="capulana"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Um produto Aura Visuals</div>
+      <h1>A sua concorrência já está a usar <em>Inteligência Artificial</em>. E o seu negócio?</h1>
+      <p class="sub">O guia prático para donos de pequenos negócios moçambicanos usarem IA no dia a dia — sem jargão técnico, sem mensalidades em dólares, sem complicações.</p>
+      <div class="hero-cta-row">
+        <a href="#preco" class="btn btn-primary">Quero o meu exemplar — 199 MT</a>
+        <span class="trust-line">Acesso imediato após o pagamento · Escrito em português de Moçambique</span>
+      </div>
+    </div>
+    <div class="cover-hero reveal in">
+      <img src="ebook-capa.png" alt="Capa do ebook IA no Seu Negócio" class="cover-shot-hero">
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" style="padding-top:64px;">
+  <div class="wrap">
+    <div class="kicker reveal">Veja um exemplo</div>
+    <h2 class="title reveal" style="margin-bottom:38px;">Um dos prompts prontos a copiar, em ação.</h2>
+    <div class="terminal reveal" id="terminal" style="max-width:640px;">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-label">prompt-14.txt · módulo vendas que convertem</span>
+      </div>
+      <div class="terminal-body" id="termBody"></div>
+      <div class="terminal-foot">Um dos 40+ prompts prontos a copiar e colar do ebook.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand">
+  <div class="wrap">
+    <div class="kicker reveal">O problema</div>
+    <h2 class="title reveal">Sabemos como é gerir um negócio sozinho.</h2>
+    <div class="problem-list">
+      <div class="problem-item reveal">
+        <span class="mark">01</span>
+        <p>Passa horas a escrever posts, respostas a clientes e propostas — tarefas que a IA resolve em segundos, se souber pedir.</p>
+      </div>
+      <div class="problem-item reveal">
+        <span class="mark">02</span>
+        <p>Vê concorrentes a crescerem mais depressa porque já automatizaram o que você ainda faz manualmente.</p>
+      </div>
+      <div class="problem-item reveal">
+        <span class="mark">03</span>
+        <p>Os tutoriais de IA que encontra online estão em inglês, pensados para o mercado americano, e custam em dólares.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="wrap">
+    <div class="kicker reveal">O que está dentro</div>
+    <h2 class="title reveal">Seis módulos. Um apêndice de prompts prontos a usar.</h2>
+    <div class="modules">
+      <div class="module reveal">
+        <span class="num">01</span>
+        <div><h3>Estratégia com IA</h3><p>Defina onde a Inteligência Artificial realmente ajuda o seu negócio, antes de mexer em qualquer ferramenta.</p></div>
+      </div>
+      <div class="module reveal">
+        <span class="num">02</span>
+        <div><h3>Conteúdo que conecta</h3><p>Produza legendas, ideias e materiais que soam a si — não a robô — em minutos.</p></div>
+      </div>
+      <div class="module reveal">
+        <span class="num">03</span>
+        <div><h3>Vendas que convertem</h3><p>Use IA para responder mais rápido, argumentar melhor e fechar mais negócios.</p></div>
+      </div>
+      <div class="module reveal">
+        <span class="num">04</span>
+        <div><h3>Produtividade que liberta tempo</h3><p>Automatize as tarefas repetitivas que hoje lhe roubam horas todos os dias.</p></div>
+      </div>
+      <div class="module reveal">
+        <span class="num">05</span>
+        <div><h3>Dados que orientam</h3><p>Transforme números soltos em decisões claras sobre o seu negócio.</p></div>
+      </div>
+      <div class="module reveal">
+        <span class="num">06</span>
+        <div><h3>Posicionamento que diferencia</h3><p>Destaque-se da concorrência com uma marca que usa IA de forma visível e consistente.</p></div>
+      </div>
+    </div>
+    <div class="appendix-note reveal">
+      <b>Apêndice:</b> mais de 40 prompts prontos a copiar e colar, com exemplos reais baseados no dia a dia da Marina, uma empreendedora fictícia usada ao longo do ebook.
+    </div>
+  </div>
+</section>
+
+<section class="section-sand">
+  <div class="wrap">
+    <div class="kicker reveal">Para quem é</div>
+    <h2 class="title reveal">Feito para quem gere um negócio com poucas mãos e muito trabalho.</h2>
+    <div class="who-grid">
+      <div class="who-card reveal"><div class="glyph">01</div><h3>Donos de pequenos negócios</h3><p>Lojas, serviços, restaurantes — quem faz um pouco de tudo.</p></div>
+      <div class="who-card reveal"><div class="glyph">02</div><h3>Freelancers e criadores</h3><p>Quem vende tempo e criatividade e precisa de ganhar horas de volta.</p></div>
+      <div class="who-card reveal"><div class="glyph">03</div><h3>Gestores de redes sociais</h3><p>Quem produz conteúdo para várias marcas, todos os dias.</p></div>
+      <div class="who-card reveal"><div class="glyph">04</div><h3>Profissionais liberais</h3><p>Consultores, contabilistas, advogados que lidam com clientes diretamente.</p></div>
+      <div class="who-card reveal"><div class="glyph">05</div><h3>Empreendedores a começar</h3><p>Quem está a lançar um negócio com orçamento apertado.</p></div>
+      <div class="who-card reveal"><div class="glyph">06</div><h3>Equipas pequenas</h3><p>Quem precisa de fazer mais sem contratar mais gente já.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="video">
+  <div class="wrap" style="text-align:center;">
+    <div class="kicker reveal" style="justify-content:center;">Veja em 40 segundos</div>
+    <h2 class="title reveal" style="margin:0 auto 32px;max-width:520px;">Do problema à solução, em poucas palavras.</h2>
+    <div class="reveal" style="max-width:640px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.4);border:1px solid rgba(255,201,60,0.2);">
+      <video controls playsinline preload="metadata" style="width:100%;display:block;background:#000;">
+        <source src="spot-promo.mp4" type="video/mp4">
+        O seu navegador não suporta vídeo HTML5.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand" id="depoimentos">
+  <div class="wrap">
+    <div class="kicker reveal" style="text-align:center;">Quem já usa</div>
+    <h2 class="title reveal" style="margin:0 auto 40px;text-align:center;max-width:520px;">O que dizem os primeiros leitores.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+
+      <div class="reveal" style="background:#0B141A;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Karina · Salão de beleza, Maputo</div>
+        <div style="background:#202C33;color:#E9EDEF;padding:14px 16px;border-radius:0 10px 10px 10px;font-size:14.5px;line-height:1.55;">
+          Já tenho o ebook sim. Comprei semana passada e amei. Já estou usando algumas ideias pro meu salão de beleza aqui em Maputo.
+        </div>
+      </div>
+
+      <div class="reveal" style="background:#0B141A;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Camila · Empreendedora, Inhambane</div>
+        <div style="background:#202C33;color:#E9EDEF;padding:14px 16px;border-radius:0 10px 10px 10px;font-size:14.5px;line-height:1.55;">
+          O conteúdo tá muito bom, gostei bastante. Esse ebook precisa chegar em mais gente. É ouro pra quem tem negócio pequeno como a gente.
+        </div>
+      </div>
+
+      <div class="reveal" style="background:#0B141A;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Pedro · Dono de oficina</div>
+        <div style="background:#202C33;color:#E9EDEF;padding:14px 16px;border-radius:0 10px 10px 10px;font-size:14.5px;line-height:1.55;">
+          O conteúdo tá muito bom. Já usei pra organizar os posts da oficina e pra responder cliente no WhatsApp. Me ajudou muito porque antes eu gastava horas nisso.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section-sand" id="preco">
+  <div class="wrap">
+    <div class="kicker reveal" style="text-align:center;">Investimento</div>
+    <h2 class="title reveal" style="margin:0 auto 0;text-align:center;max-width:520px;">Tudo o que precisa para começar hoje.</h2>
+    <div class="price-wrap reveal">
+      <div class="price-card">
+        <div class="price-head">
+          <div class="plabel">IA no Seu Negócio</div>
+          <div class="price-amount">199 <span>MT</span></div>
+        </div>
+        <div class="price-body">
+          <ul>
+            <li>Ebook completo em PDF — 6 módulos</li>
+            <li>Apêndice com mais de 40 prompts prontos</li>
+            <li>Guia de configuração de ferramentas gratuitas</li>
+            <li>Acesso imediato após o pagamento</li>
+            <li>Conteúdo em português de Moçambique</li>
+          </ul>
+          <a href="https://pay.tutora.co.mz/68e0f45925fe4e65b3bd176ceadf1d63" class="btn btn-primary">Comprar agora — 199 MT</a>
+          <div class="price-foot">Pagamento seguro · Dúvidas? <a href="https://wa.me/258844496578" style="color:var(--brick);font-weight:600;">Fale connosco no WhatsApp</a></div>
+          <div class="trust-badges">
+            <span>🔒 Pagamento seguro</span>
+            <span>📱 M-Pesa & e-Mola</span>
+            <span>⚡ Acesso imediato</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand" style="padding-top:0;">
+  <div class="wrap">
+    <div class="kicker reveal">Perguntas frequentes</div>
+    <h2 class="title reveal">Antes de avançar.</h2>
+    <div class="faq-list" style="margin-top:30px;">
+      <div class="faq-item reveal">
+        <div class="faq-q">Preciso de saber tecnologia para acompanhar?<span class="plus">+</span></div>
+        <div class="faq-a"><p>Não. O ebook foi escrito para quem nunca usou ferramentas de IA — cada passo é explicado sem jargão técnico.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Funciona para qualquer tipo de negócio?<span class="plus">+</span></div>
+        <div class="faq-a"><p>Os exemplos e prompts foram pensados para o contexto moçambicano e adaptam-se a serviços, comércio e trabalho independente.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Como recebo o ebook depois de comprar?<span class="plus">+</span></div>
+        <div class="faq-a"><p>O acesso é enviado imediatamente após a confirmação do pagamento, através do e-mail usado no checkout.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Preciso de pagar por ferramentas de IA?<span class="plus">+</span></div>
+        <div class="faq-a"><p>Não. O guia prioriza ferramentas gratuitas ou de baixo custo, adaptadas à realidade do mercado moçambicano.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;">Aprenda · Aplique · Escale · Transforme</div>
+    <h2 class="reveal">Comece hoje a poupar horas de trabalho.</h2>
+    <p class="reveal">Por 199 MT, tenha em mãos o guia que a sua concorrência ainda não conhece.</p>
+    <a href="https://pay.tutora.co.mz/68e0f45925fe4e65b3bd176ceadf1d63" class="btn btn-gold reveal">Quero o meu exemplar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>IA no Seu Negócio</span>
+    <span><a href="https://wa.me/258844496578" style="color:rgba(245,239,221,0.7);">Dúvidas? WhatsApp</a> · Um produto Aura Visuals · Maputo, Moçambique</span>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-text">
+      <span class="sticky-price">199 MT</span>
+      <span class="sticky-label">IA no Seu Negócio</span>
+    </div>
+    <a href="https://pay.tutora.co.mz/68e0f45925fe4e65b3bd176ceadf1d63" class="btn btn-primary sticky-btn">Comprar agora</a>
+  </div>
+</div>
+
+<script>
+  // typewriter for terminal signature element
+  const userLine = "Preciso de responder a um cliente insatisfeito com a entrega atrasada, mantendo um tom profissional e simpático.";
+  const aiLine = "Peço imensa desculpa pelo atraso na sua entrega. Já estamos a tratar do assunto com prioridade e vamos atualizá-lo assim que houver novidades. Agradecemos a sua paciência.";
+  const body = document.getElementById('termBody');
+
+  function typeSequence(){
+    body.innerHTML = '';
+    const tag = document.createElement('span');
+    tag.className = 'term-tag';
+    tag.textContent = 'MARINA PERGUNTA:';
+    body.appendChild(tag);
+
+    const userEl = document.createElement('div');
+    userEl.className = 'term-user';
+    body.appendChild(userEl);
+
+    let i = 0;
+    function typeUser(){
+      if(i <= userLine.length){
+        userEl.innerHTML = userLine.slice(0,i) + '<span class="cursor"></span>';
+        i++;
+        setTimeout(typeUser, 16);
+      } else {
+        userEl.innerHTML = userLine;
+        setTimeout(startAI, 500);
+      }
+    }
+    function startAI(){
+      const aiTag = document.createElement('span');
+      aiTag.className = 'term-tag';
+      aiTag.style.marginTop = '18px';
+      aiTag.style.display = 'block';
+      aiTag.textContent = 'A IA RESPONDE:';
+      body.appendChild(aiTag);
+
+      const aiEl = document.createElement('div');
+      aiEl.className = 'term-ai';
+      body.appendChild(aiEl);
+
+      let j = 0;
+      function typeAI(){
+        if(j <= aiLine.length){
+          aiEl.innerHTML = aiLine.slice(0,j) + '<span class="cursor"></span>';
+          j++;
+          setTimeout(typeAI, 14);
+        } else {
+          aiEl.innerHTML = aiLine;
+        }
+      }
+      typeAI();
+    }
+    typeUser();
+  }
+  typeSequence();
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // sticky CTA bar: show after hero, hide once pricing section is reached
+  const stickyCta = document.getElementById('stickyCta');
+  const waFloat = document.getElementById('waFloat');
+  const heroEl = document.querySelector('.hero');
+  const precoEl = document.getElementById('preco');
+  function updateStickyCta(){
+    const heroBottom = heroEl.getBoundingClientRect().bottom;
+    const precoTop = precoEl.getBoundingClientRect().top;
+    const windowH = window.innerHeight;
+    const shouldShow = heroBottom < 0 && precoTop > windowH * 0.5;
+    stickyCta.classList.toggle('show', shouldShow);
+    if(waFloat){ waFloat.style.bottom = shouldShow ? '84px' : '24px'; }
+  }
+  window.addEventListener('scroll', updateStickyCta, {passive:true});
+  updateStickyCta();
+</script>
+
+<a id="waFloat" href="https://wa.me/258844496578?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20ebook%20IA%20no%20Seu%20Neg%C3%B3cio" target="_blank" style="position:fixed;bottom:24px;right:24px;width:58px;height:58px;background-color:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.35);z-index:9999;text-decoration:none;animation:pulse-wa 2s infinite;transition:bottom .3s ease;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39c1.45.79 3.08 1.21 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.31-1.94 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.16-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.28.75 1.24 1.61 2.01 1.11 1 2.04 1.31 2.32 1.46.28.14.44.12.6-.07.17-.19.72-.84.91-1.13.19-.28.38-.24.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/>
+  </svg>
+</a>
+<style>
+@keyframes pulse-wa{
+  0%{box-shadow:0 4px 14px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 4px 24px rgba(37,211,102,0.7);}
+  100%{box-shadow:0 4px 14px rgba(37,211,102,0.4);}
+}
+</style>
+</body>
+</html>
